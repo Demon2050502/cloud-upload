@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cloud Upload</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Cloud Upload</p>
+          <h1>Публичная загрузка фото и видео без потери качества</h1>
+          <p class="lead">
+            Сервер принимает исходные файлы как есть и сохраняет их в
+            <span id="uploadDir">загрузка...</span>. На главной показываются
+            последние медиа, а полная библиотека открывается на отдельной странице.
+          </p>
+          <nav class="top-nav">
+            <a id="homeLink" class="nav-chip" href="/">Главная</a>
+            <a id="galleryLink" class="nav-chip" href="/gallery">Все медиа</a>
+          </nav>
+        </div>
+        <div class="hero-panel">
+          <div class="hero-stat">
+            <span class="hero-label">Адрес сайта</span>
+            <a id="publicUrl" class="hero-value" href="#" target="_blank" rel="noreferrer">загрузка...</a>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-label">Защита</span>
+            <span id="protectionStatus" class="hero-value">проверка...</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-label">Лимит запроса</span>
+            <span id="maxUploadSize" class="hero-value">загрузка...</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="authSection" class="auth-section hidden">
+        <div class="auth-card">
+          <p class="eyebrow">Доступ</p>
+          <h2>Введите пароль</h2>
+          <p class="auth-text">
+            Этот сайт защищён паролем. После входа можно просматривать и загружать медиа.
+          </p>
+          <form id="loginForm" class="auth-form">
+            <input id="passwordInput" type="password" placeholder="Пароль" autocomplete="current-password" />
+            <button type="submit">Войти</button>
+          </form>
+          <p id="authMessage" class="status"></p>
+        </div>
+      </section>
+
+      <section id="workspaceSection" class="workspace hidden">
+        <section class="uploader">
+          <label class="dropzone" id="dropzone">
+            <input id="fileInput" type="file" multiple />
+            <input id="folderInput" type="file" multiple webkitdirectory directory />
+            <span class="dropzone-title">Перетащите файлы сюда</span>
+            <span class="dropzone-subtitle">
+              Можно выбрать обычные файлы или сразу целую папку. Для больших наборов загрузка пойдёт пакетами.
+            </span>
+          </label>
+
+          <div class="upload-actions">
+            <button id="pickFilesButton" type="button">Выбрать файлы</button>
+            <button id="pickFolderButton" type="button" class="secondary">Выбрать папку</button>
+            <button id="uploadButton" type="button">Загрузить</button>
+            <button id="clearSelectionButton" type="button" class="secondary">Очистить выбор</button>
+            <button id="logoutButton" type="button" class="secondary hidden">Выйти</button>
+          </div>
+
+          <div class="selection-card">
+            <p id="selectionInfo">Файлы не выбраны</p>
+            <p id="selectionHint" class="note">
+              Если в папке есть вложенные альбомы, их структура сохранится внутри `cloud`.
+            </p>
+          </div>
+
+          <div class="progress-card hidden" id="progressCard">
+            <div class="progress-header">
+              <span id="progressLabel">Подготовка...</span>
+              <span id="progressPercent">0%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-bar-fill" id="progressBarFill"></div>
+            </div>
+            <p id="progressMeta" class="note progress-meta"></p>
+          </div>
+
+          <p id="statusMessage" class="status"></p>
+        </section>
+
+        <section id="homeLibrarySection" class="library hidden">
+          <div class="library-header">
+            <div>
+              <p class="eyebrow">Последние медиа</p>
+              <h2>6 последних загрузок</h2>
+              <p id="homeLibraryInfo" class="note">Подготовка списка файлов...</p>
+            </div>
+            <div class="library-actions">
+              <button id="refreshHomeButton" type="button" class="secondary">Обновить</button>
+              <a class="button-link" href="/gallery">Показать все</a>
+            </div>
+          </div>
+          <div id="homeFileGrid" class="file-grid"></div>
+        </section>
+
+        <section id="galleryLibrarySection" class="library hidden">
+          <div class="library-header">
+            <div>
+              <p class="eyebrow">Медиатека</p>
+              <h2>Все медиа</h2>
+              <p id="galleryLibraryInfo" class="note">Подготовка списка файлов...</p>
+            </div>
+            <div class="library-actions">
+              <button id="refreshGalleryButton" type="button" class="secondary">Обновить</button>
+              <a class="button-link secondary-link" href="/">Назад на главную</a>
+            </div>
+          </div>
+
+          <div class="filters" id="filters">
+            <button type="button" class="filter-chip active" data-kind="all">Все</button>
+            <button type="button" class="filter-chip" data-kind="image">Фото</button>
+            <button type="button" class="filter-chip" data-kind="video">Видео</button>
+            <button type="button" class="filter-chip" data-kind="other">Другое</button>
+          </div>
+
+          <div id="galleryFileGrid" class="file-grid"></div>
+          <div class="library-footer">
+            <button id="loadMoreButton" type="button" class="secondary hidden">Показать ещё</button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <template id="fileCardTemplate">
+      <article class="file-card">
+        <div class="preview-shell"></div>
+        <div class="file-meta">
+          <a class="file-name" target="_blank" rel="noreferrer"></a>
+          <p class="file-path"></p>
+          <p class="file-extra"></p>
+        </div>
+      </article>
+    </template>
+
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>

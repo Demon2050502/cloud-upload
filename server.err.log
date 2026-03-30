@@ -1,0 +1,12 @@
+R7FXyvCCD22DwYXbxU : Имя "R7FXyvCCD22DwYXbxU" не распознано как имя командлета, функции, файла сценария или выполняемой
+ программы. Проверьте правильность написания имени, а также наличие и правильность пути, после чего повторите попытку.
+строка:1 знак:19
++ $env:APP_PASSWORD=R7FXyvCCD22DwYXbxU $env:PORT=8080; go run .
++                   ~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (R7FXyvCCD22DwYXbxU:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+2026/03/30 18:19:04 cloud-upload running on 0.0.0.0:8080
+2026/03/30 18:19:04 saving files to C:\Users\Demon\Pictures\cloud
+2026/03/30 18:19:07 GET /healthz 0s
+exit status 0xc000013a

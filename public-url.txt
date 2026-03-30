@@ -1,0 +1,5 @@
+﻿Public URL: https://routing-candles-conversion-push.trycloudflare.com
+Password: R7FXyvCCD22DwYXbxU
+Port: 8080
+Server PID: 5292
+Tunnel PID: 12440
